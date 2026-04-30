@@ -1,0 +1,162 @@
+{
+  "name": "rage-detector",
+  "displayName": "Rage Detector",
+  "description": "Detects when you're rage-coding and gently reminds you to chill 😌",
+  "version": "0.1.1",
+  "icon": "images/icon.png",
+  "publisher": "rage-detector",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "rageDetector.reset",
+        "title": "Rage Detector: Reset Mood"
+      },
+      {
+        "command": "rageDetector.test",
+        "title": "Rage Detector: Trigger Test Notification"
+      },
+      {
+        "command": "rageDetector.showStats",
+        "title": "Rage Detector: Show Mood Stats"
+      },
+      {
+        "command": "rageDetector.showAchievements",
+        "title": "Rage Detector: Show Achievements"
+      },
+      {
+        "command": "rageDetector.resetAchievements",
+        "title": "Rage Detector: Reset All Achievements"
+      }
+    ],
+    "configuration": {
+      "title": "Rage Detector",
+      "properties": {
+        "rageDetector.backspaceThreshold": {
+          "type": "number",
+          "default": 10,
+          "description": "Number of backspace/delete events within the time window that triggers rage mode."
+        },
+        "rageDetector.backspaceWindowMs": {
+          "type": "number",
+          "default": 5000,
+          "description": "Time window (ms) in which backspaces are counted."
+        },
+        "rageDetector.playChime": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a chime sound when mood escalates to Raging or Meltdown."
+        },
+        "rageDetector.enableBackspaceStorm": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable backspace storm detection (10+ backspaces in 5s)."
+        },
+        "rageDetector.enableSpeedTyping": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable detection of sudden 2x typing-speed spikes."
+        },
+        "rageDetector.enableSaveSpam": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Ctrl+S spam detection (5+ saves in 10s)."
+        },
+        "rageDetector.enableUndoSpam": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Ctrl+Z/Y spam detection (8+ undo/redo in 5s)."
+        },
+        "rageDetector.enablePasteSpam": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable paste spam detection (5+ paste-like inserts in 10s)."
+        },
+        "rageDetector.enableRepeatedChars": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable detection of 6+ repeated characters in a row."
+        },
+        "rageDetector.enableAllCaps": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable detection of long ALL-CAPS sequences (10+ uppercase chars)."
+        },
+        "rageDetector.enableLongLines": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable a gentle nudge when a line exceeds 200 characters."
+        },
+        "rageDetector.enableCursorJumping": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable erratic cursor jumping detection."
+        },
+        "rageDetector.enableBreakReminder": {
+          "type": "boolean",
+          "default": true,
+          "description": "Remind you to take a break after 2 hours of continuous coding."
+        },
+        "rageDetector.enableLateNight": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show late-night quotes between midnight and 6 AM."
+        },
+        "rageDetector.enableFridayEvening": {
+          "type": "boolean",
+          "default": true,
+          "description": "On Friday after 6 PM, remind you that the weekend exists."
+        },
+        "rageDetector.enableConsoleLogRage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Detect 5+ console.log/print statements added in 10 minutes."
+        },
+        "rageDetector.enableCurseComments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Notify when curse words are typed inside comments."
+        },
+        "rageDetector.enableTodoPileup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Notify when a file accumulates 10+ TODO/FIXME markers."
+        },
+        "rageDetector.enableRepeatedError": {
+          "type": "boolean",
+          "default": true,
+          "description": "Notify when the same error appears 3+ times in 5 minutes."
+        },
+        "rageDetector.enableMoodSystem": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the Calm → Annoyed → Raging → Meltdown mood escalation."
+        },
+        "rageDetector.enableAchievements": {
+          "type": "boolean",
+          "default": true,
+          "description": "Track and award achievements (Zen Master, Survivor, Night Owl, etc.)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.3"
+  }
+}
