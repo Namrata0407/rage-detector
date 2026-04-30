@@ -2,9 +2,13 @@
   "name": "rage-detector",
   "displayName": "Rage Detector",
   "description": "Detects when you're rage-coding and gently reminds you to chill 😌",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "icon": "images/icon.png",
   "publisher": "rage-detector",
+  "repository": {
+  "type": "git",
+  "url": "https://github.com/Namrata0407/rage-detector.git"
+ },
   "engines": {
     "vscode": "^1.80.0"
   },
